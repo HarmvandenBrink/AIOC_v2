@@ -1,0 +1,20 @@
+[Unit]
+Description=AIOC remote radio gateway
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+User=aioc
+Group=aioc
+SupplementaryGroups=audio plugdev
+WorkingDirectory=/opt/aioc-remote
+ExecStart=/usr/bin/python3 -m aioc_remote.server -c /etc/aioc-remote/config.toml
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

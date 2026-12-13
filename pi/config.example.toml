@@ -1,0 +1,21 @@
+# aioc-remote configuration. Copy to /etc/aioc-remote/config.toml (install.sh does this).
+
+listen = "0.0.0.0"          # reach it over your VPN only; never forward this port on your router
+port = 8073
+password = "CHANGE-ME"      # required when listening on anything but localhost
+tls_cert = "/etc/aioc-remote/cert.pem"   # browsers only allow the microphone over HTTPS
+tls_key = "/etc/aioc-remote/key.pem"
+
+tx_enabled = true           # false = listen only
+tx_timeout = 120            # seconds, hard limit per transmission (set the radio's own TOT as well)
+tx_idle_timeout = 2.0       # PTT is dropped when the browser stops sending audio for this long
+tx_delay = 0.15             # seconds between keying and first audio
+
+power_control = true        # AIOC v2 hardware: OUT2 / CM108 GPIO4 switches the radio supply. Set false for an original AIOC
+power_on_start = true
+
+squelch_level = 0.01        # receive level shown as "receiving"
+
+# Normally found automatically:
+# alsa_device = "plughw:CARD=AIOC,DEV=0"
+# hid_device = "/dev/hidraw0"

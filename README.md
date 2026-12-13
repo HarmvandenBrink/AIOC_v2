@@ -2,7 +2,11 @@
 > **This repository is a fork of the original [AIOC by Simon Küppers (skuep)](https://github.com/skuep/AIOC).**
 > All credit for the AIOC concept, the hardware design and the firmware goes to Simon Küppers and the contributors to the original project. If you find the AIOC useful, please support the original author via the Ko-fi link below.
 >
-> This fork is work in progress. It aims to adapt the AIOC for a fixed, remotely operated station on a Raspberry Pi (galvanic isolation, RF filtering, remote radio power switching, Pi software). Everything below this notice is the original README. The original MIT license ([LICENSE.md](LICENSE.md)) applies unchanged.
+> This fork adapts the AIOC for a fixed, remotely operated station on a Raspberry Pi:
+> - [`kicad/k1-aioc-v2`](kicad/k1-aioc-v2/README.md): hardware variant with USB isolation, 12 V supply and a radio power switch. **Draft, not built or tested yet.**
+> - [`pi/`](pi/README.md): Raspberry Pi software to listen and talk from a web browser, also usable with an original AIOC.
+>
+> Everything below this notice is the original README and describes the original hardware. The original MIT license ([LICENSE.md](LICENSE.md)) applies unchanged.
 
 [![](https://dcbadge.limes.pink/api/server/wCbXu9R95C?style=flat)](https://discord.gg/wCbXu9R95C)
 [![](https://img.shields.io/github/stars/skuep/AIOC)](https://github.com/skuep/AIOC/stargazers)

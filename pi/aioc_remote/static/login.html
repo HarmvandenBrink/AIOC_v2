@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIOC remote</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#14181d;color:#e8eaed;display:grid;place-items:center;min-height:100vh;margin:0}
+form{display:grid;gap:12px;width:min(320px,86vw)}
+input,button{font-size:18px;padding:12px;border-radius:8px;border:1px solid #3a424c;background:#1e242b;color:inherit}
+button{background:#2f6fde;border-color:#2f6fde;cursor:pointer}
+p{color:#ff8a80;min-height:1.2em;margin:0}
+</style></head><body>
+<form method="post" action="/login">
+<h1 style="margin:0;font-size:22px">AIOC remote</h1>
+<label for="pw">Password</label>
+<input id="pw" name="password" type="password" autocomplete="current-password" autofocus required>
+<button type="submit">Sign in</button>
+<p id="msg"></p>
+</form>
+<script>if(location.search.includes("failed"))document.getElementById("msg").textContent="Wrong password.";</script>
+</body></html>

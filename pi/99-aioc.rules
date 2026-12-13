@@ -1,0 +1,3 @@
+# AIOC: allow the plugdev group to use the HID interface (PTT, radio power) and the serial port (CHIRP)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="7388", GROUP="plugdev", MODE="0660"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="7388", GROUP="plugdev", MODE="0660", SYMLINK+="aioc-serial"
