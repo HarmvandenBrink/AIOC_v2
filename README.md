@@ -2,9 +2,12 @@
 > **This repository is a fork of the original [AIOC by Simon Küppers (skuep)](https://github.com/skuep/AIOC).**
 > All credit for the AIOC concept, the hardware design and the firmware goes to Simon Küppers and the contributors to the original project. If you find the AIOC useful, please support the original author via the Ko-fi link below.
 >
-> This fork adapts the AIOC for a fixed, remotely operated station on a Raspberry Pi:
-> - [`kicad/k1-aioc-v2`](kicad/k1-aioc-v2/README.md): hardware variant with USB isolation, 12 V supply and a radio power switch. **Draft, not built or tested yet.**
-> - [`pi/`](pi/README.md): Raspberry Pi software to listen and talk from a web browser, also usable with an original AIOC.
+> This fork is about operating a handheld radio remotely, from a web browser:
+> - [`k1link/`](k1link/README.md): **Innoshift K1 Link**, a stand-alone Wi-Fi board (ESP32-S3) with its own firmware. No computer needed. This is the main design. **Not built or tested on hardware yet.**
+> - [`pi/`](pi/README.md): Raspberry Pi software to listen and talk from a web browser with an original AIOC.
+> - [`kicad/k1-aioc-v2`](kicad/k1-aioc-v2/README.md): earlier draft of an AIOC variant with USB isolation, superseded by the K1 Link.
+>
+> Origin, credits and licences of every part: [NOTICE.md](NOTICE.md).
 >
 > Everything below this notice is the original README and describes the original hardware. The original MIT license ([LICENSE.md](LICENSE.md)) applies unchanged.
 

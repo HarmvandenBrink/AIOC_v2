@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K1 Link setup</title><style>
+body{font-family:system-ui,sans-serif;background:#14181d;color:#e8eaed;display:grid;place-items:center;min-height:100vh;margin:0}
+form{display:grid;gap:10px;width:min(360px,88vw);padding:16px 0}
+label{font-size:14px;color:#9aa4af;margin-top:6px}
+input,select,button{font-size:17px;padding:10px;border-radius:8px;border:1px solid #3a424c;background:#1e242b;color:inherit}
+button{background:#2f6fde;border-color:#2f6fde;cursor:pointer;margin-top:10px}
+h1{margin:0;font-size:22px} h2{margin:14px 0 0;font-size:16px;color:#9aa4af} p{color:#ffb74d;min-height:1.2em;margin:0;font-size:14px} a{color:#8ab4f8}
+</style></head><body>
+<form method="post" action="/setup">
+<h1>K1 Link setup</h1>
+<label for="ssid">Wi-Fi network name</label><input id="ssid" name="ssid" maxlength="32" required autocapitalize="none">
+<label for="wp">Wi-Fi password</label><input id="wp" name="wifi_pass" type="password" maxlength="64">
+<label for="pw">Password for this device (at least 10 characters)</label><input id="pw" name="password" type="password" minlength="10" maxlength="64" required autocomplete="new-password">
+<button type="submit">Save and restart</button>
+<p>After the restart the device joins your network. Open https://k1link.local (or its address from your router) and accept the certificate warning once.</p>
+</form></body></html>

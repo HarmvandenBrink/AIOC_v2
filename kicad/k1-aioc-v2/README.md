@@ -1,3 +1,7 @@
+> **Superseded.** This draft (an AIOC with USB isolation, 12 V supply and a radio power switch, for use with a Raspberry Pi)
+> is no longer developed. The stand-alone [Innoshift K1 Link](../../k1link/README.md) replaces it. The files stay here for
+> reference; the board was never built.
+
 # AIOC v2 hardware (draft)
 
 Derived from the original [AIOC by Simon Küppers](https://github.com/skuep/AIOC) (`kicad/k1-aioc`, hardware 1.2).
