@@ -8,7 +8,7 @@ from aioc_remote.hid import GPIO3, GPIO4
 
 async def main():
     tmp = tempfile.mkdtemp(); hid = os.path.join(tmp, "hid"); out = os.path.join(tmp, "tx.raw"); open(hid, "wb").close()
-    cfg = dict(DEFAULTS, password="geheim", port=18073, hid_device=hid, tx_timeout=3, tx_idle_timeout=1.0, tx_delay=0.0,
+    cfg = dict(DEFAULTS, password="geheim", port=18073, hid_device=hid, tx_timeout=3, tx_idle_timeout=1.0, tx_delay=0.0, power_control=True,
                capture_cmd="%s -c \"import sys,time\nwhile True:\n sys.stdout.buffer.write(bytes(640)); sys.stdout.flush(); time.sleep(0.02)\"" % sys.executable,
                playback_cmd="sh -c 'cat > %s'" % out)
     gw = Gateway(cfg); runner = web.AppRunner(gw.app()); await runner.setup()

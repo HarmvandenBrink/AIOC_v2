@@ -4,8 +4,8 @@ Listen to the radio and talk through it from a web browser on a laptop or phone.
 
 - Receive audio is streamed to every connected browser.
 - A hold-to-talk button (or the space bar) keys the radio through the AIOC and sends the browser microphone to it.
-- Radio power on/off (AIOC v2 hardware).
-- Works with an original AIOC as well: set `power_control = false`.
+- Optional radio power on/off, for when you add a switch for the radio's supply on the AIOC's second output (OUT2). The
+  AIOC itself has no such switch; leave `power_control = false` otherwise.
 
 **Status:** the server logic is covered by a self-test with simulated audio and a simulated HID device (`python3 tests/test_gateway.py`). It has not been run against a real AIOC, radio or phone browser yet.
 
@@ -25,7 +25,7 @@ Check the hardware first:
 
 ```
 aiocctl find          # hidraw device of the AIOC
-aiocctl power on      # AIOC v2: switch the radio supply on
+aiocctl power on      # only with your own radio supply switch on OUT2
 aiocctl ptt 1         # key the transmitter for one second (use a dummy load or a free frequency)
 arecord -l            # the AIOC must be listed as a sound card
 ```

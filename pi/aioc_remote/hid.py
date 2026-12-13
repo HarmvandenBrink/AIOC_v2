@@ -4,7 +4,7 @@ import os
 import threading
 
 # CM108 GPIO bits as used by the AIOC firmware defaults:
-#   GPIO3 -> OUT1 = PTT        GPIO4 -> OUT2 = radio power switch (AIOC v2 hardware)
+#   GPIO3 -> OUT1 = PTT        GPIO4 -> OUT2 = radio power switch (optional, not part of the AIOC)
 GPIO3 = 0x04
 GPIO4 = 0x08
 KNOWN_IDS = ("00001209:00007388", "00000D8C:0000000C", "00000D8C:0000013A", "00000D8C:00000012")

@@ -11,7 +11,7 @@ tx_timeout = 120            # seconds, hard limit per transmission (set the radi
 tx_idle_timeout = 2.0       # PTT is dropped when the browser stops sending audio for this long
 tx_delay = 0.15             # seconds between keying and first audio
 
-power_control = true        # AIOC v2 hardware: OUT2 / CM108 GPIO4 switches the radio supply. Set false for an original AIOC
+power_control = false       # true only when you added a switch for the radio supply on OUT2 / CM108 GPIO4
 power_on_start = true
 
 squelch_level = 0.01        # receive level shown as "receiving"

@@ -17,8 +17,7 @@ It does not require changes to be published, and it does not make additions fall
 |---|---|---|---|
 | [`k1link/`](k1link/README.md) | Innoshift K1 Link: stand-alone Wi-Fi board (ESP32-S3 and ES8311) with its own firmware | New design. Only the radio interface (PTT transistor, serial lines that share the PTT contact, the K1 pin assignment) follows the AIOC schematic | MIT, `Copyright (c) 2026 Innoshift B.V.`, with the AIOC notice for the interface part ([k1link/LICENSE](k1link/LICENSE)) |
 | [`pi/`](pi/README.md) | Raspberry Pi gateway for an AIOC | New software; talks to the unmodified AIOC firmware | MIT, `Copyright (c) 2026 Innoshift B.V.` |
-| [`kicad/k1-aioc-v2/`](kicad/k1-aioc-v2/README.md) | Earlier draft: AIOC with USB isolation and radio power switch. Superseded by `k1link/` | Derived from the AIOC KiCad files | MIT, original notice plus `Copyright (c) 2026 Innoshift B.V.` for the changes |
-| `README.md`, `kicad/library/aioc.kicad_sym` | Fork notice at the top; one added symbol (ADuM3160) | Changed original files | MIT, as the original |
+| `README.md` | Fork notice at the top | Changed original file | MIT, as the original |
 
 All other files are the original AIOC files, unchanged.
 

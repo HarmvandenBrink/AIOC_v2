@@ -5,7 +5,6 @@
 > This fork is about operating a handheld radio remotely, from a web browser:
 > - [`k1link/`](k1link/README.md): **Innoshift K1 Link**, a stand-alone Wi-Fi board (ESP32-S3) with its own firmware. No computer needed. This is the main design. **Not built or tested on hardware yet.**
 > - [`pi/`](pi/README.md): Raspberry Pi software to listen and talk from a web browser with an original AIOC.
-> - [`kicad/k1-aioc-v2`](kicad/k1-aioc-v2/README.md): earlier draft of an AIOC variant with USB isolation, superseded by the K1 Link.
 >
 > Origin, credits and licences of every part: [NOTICE.md](NOTICE.md).
 >

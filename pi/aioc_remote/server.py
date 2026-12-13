@@ -43,7 +43,7 @@ DEFAULTS = {
     "tx_timeout": 120,          # seconds, hard limit per transmission
     "tx_idle_timeout": 2.0,     # seconds without audio from the browser before PTT is dropped
     "tx_delay": 0.15,           # seconds between PTT and first audio
-    "power_control": True,      # AIOC v2 hardware: switch the radio supply
+    "power_control": False,     # True when a switch for the radio supply hangs on OUT2 (not part of the AIOC)
     "power_on_start": True,
     "squelch_level": 0.01,      # RX level (0..1) shown as 'receiving'
 }
