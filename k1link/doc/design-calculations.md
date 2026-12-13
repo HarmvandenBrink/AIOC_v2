@@ -15,10 +15,12 @@ The two simulation scripts are in [`sim/`](sim) and need `ngspice`:
 | Transmitting, high power | up to 1.4 A | UV-5R manual |
 | Transmitting, high power | 2.0 A | Measured by one reviewer of the battery eliminator |
 
-The manual's figures are at the battery voltage of 7.4 V. The battery eliminator turns 12 V into 7.4 V. One teardown found a
-linear regulator inside, and a linear regulator draws the same current at its input as it delivers. The design therefore
+The manual's figures are at the battery voltage of 7.4 V. The battery eliminator turns 12 V into 7.4 V. The same reviewer
+found a linear regulator (LM317, a 1.5 A part) inside, and a linear regulator draws the same current at its input as it
+delivers. The design therefore
 assumes **2 A at 12 V** as the worst case, and the eliminator itself then turns about 9 W into heat while transmitting.
-For a station that transmits often, low transmit power is kinder to the eliminator.
+That is more than such an eliminator can handle for long: transmit on low power, or use an eliminator with a switching
+converter (Baofeng's own is specified for 3 A).
 
 Supply current of the whole station at 12 V: about 0.13 A idle, 0.45 A receiving, 1.5 to 2.1 A transmitting.
 A 3 A fuse in the supply lead covers this with margin.

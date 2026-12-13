@@ -49,6 +49,8 @@ Documents:
 
 1. The assembled board (see [Ordering the board](#ordering-the-board)).
 2. A UV-5R **battery eliminator** (the dummy battery with a 12 V car plug). The radio is then powered and switched by the board.
+   Cheap ones contain a small linear regulator and get very hot at high transmit power: transmit on low power, or choose one
+   with a switching converter.
 3. A cable with the K1 plugs (2.5 mm and 3.5 mm). The easiest source is the cable of a cheap Baofeng speaker-microphone or
    programming cable: cut it and solder the wires to the six-pin header J4.
 4. A 12 V or 13.8 V DC supply that can deliver 3 A, and a **3 A fuse** in the positive lead. The board has no fuse of its own.
