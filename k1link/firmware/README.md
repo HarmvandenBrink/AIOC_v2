@@ -3,8 +3,8 @@
 Firmware for the Innoshift K1 Link board (ESP32-S3-WROOM-1-N16R8 with an ES8311 audio codec). It joins your Wi-Fi network
 and serves a web page over HTTPS for listening to and talking through the radio.
 
-> Not run on hardware yet. It compiles without warnings with ESP-IDF 5.5.6 (binary 1.0 MB), and its web part passes the
-> functional test in [`host_test`](host_test) on a PC. Audio, codec settings, HTTPS and Wi-Fi on the chip are untested.
+> Not run on hardware yet. It compiles without warnings with ESP-IDF 5.5.6 (binary 1.0 MB), and its web part and pages
+> pass the tests in [`host_test`](host_test) on a PC. Audio, codec settings, HTTPS and Wi-Fi on the chip are untested.
 > Other ESP-IDF versions were not tried.
 
 ## Build and flash
@@ -86,15 +86,17 @@ as a working network connection and web server; otherwise the next restart retur
 ## Tests
 
 `host_test` builds `web.c` and `settings.c` unchanged for the PC (ESP-IDF's "linux" target) with a simulated radio and
-codec, and `test_web.py` drives it the way the browser does. It checks sign-in, settings, the ticket, audio flow in both
-directions and every transmit safeguard: 48 checks, about 45 seconds.
+codec. `test_web.py` drives it the way the browser does and checks sign-in, settings, the ticket, audio flow in both
+directions and every transmit safeguard (48 checks). `test_page.py` opens the real pages in headless Chrome with a
+simulated microphone and operates them (19 checks).
 
 ```sh
 cd k1link/firmware/host_test
 idf.py --preview set-target linux         # needs libbsd-dev on Debian/Ubuntu
 idf.py build
-pip install aiohttp
+pip install aiohttp playwright
 python3 test_web.py build/k1link_host_test.elf
+python3 test_page.py build/k1link_host_test.elf /usr/bin/google-chrome
 ```
 
 The PC build serves plain HTTP on port 8080 and has no Wi-Fi, certificate or firmware upload; those parts, `audio.c` and

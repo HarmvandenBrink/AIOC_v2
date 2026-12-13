@@ -235,6 +235,7 @@ static esp_err_t page(httpd_req_t *req, const char *html)
 /* ------------------------------------------------------------------ pages */
 static esp_err_t h_index(httpd_req_t *req) { return authed(req) ? page(req, index_html_start) : redirect(req, "/login"); }
 static esp_err_t h_login(httpd_req_t *req) { return page(req, login_html_start); }
+static esp_err_t h_favicon(httpd_req_t *req) { httpd_resp_set_status(req, "204 No Content"); return httpd_resp_send(req, NULL, 0); }
 static esp_err_t h_settings(httpd_req_t *req) { return authed(req) ? page(req, settings_html_start) : redirect(req, "/login"); }
 
 static esp_err_t h_login_post(httpd_req_t *req)
@@ -405,6 +406,8 @@ static void handle_text(int fd, const char *s)
             if (ok && s_talker == -1) {
                 s_talker = fd; s_release_at = 0; s_tx_start = s_tx_last = now_us();
                 radio_ptt_set(true);
+            } else if (ok) {                                     /* pressed again during the tail of its own transmission: carry on */
+                s_release_at = 0; s_tx_last = now_us();
             }
             unlock();
             send_text(fd, ok ? "{\"type\":\"ptt_ack\",\"ok\":true}" : "{\"type\":\"ptt_ack\",\"ok\":false}");
@@ -507,6 +510,7 @@ esp_err_t web_start(void)
     add("/api/settings", HTTP_GET, h_settings_get, false);
     add("/api/settings", HTTP_POST, h_settings_post, false);
     add("/api/ticket", HTTP_GET, h_ticket, false);
+    add("/favicon.ico", HTTP_GET, h_favicon, false);
     add("/ws", HTTP_GET, h_ws, true);
     audio_set_rx_callback(on_rx_audio);
     return ESP_OK;

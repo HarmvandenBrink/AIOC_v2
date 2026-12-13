@@ -29,7 +29,7 @@ small{color:#9aa4af}
 </main>
 <script>
 const RATE = 16000, $ = id => document.getElementById(id);
-let ws, ctx, playTime = 0, micNode, micStream, transmitting = false, st = {}, txStart = 0, wantPtt = false;
+let ws, ctx, playTime = 0, micNode, micStream, transmitting = false, st = {}, txStart = 0, wantPtt = false, tailUntil = 0;
 
 async function connect() {
   let ticket;
@@ -51,12 +51,12 @@ async function connect() {
   };
 }
 function render() {
-  const tx = st.ptt;
+  const tx = st.ptt, mine = transmitting || Date.now() < tailUntil;      // the transmitter stays on for a moment after release
   $("rxdot").className = "dot" + (st.error ? " err" : tx ? " tx" : st.receiving ? " on" : "");
-  $("state").textContent = st.error ? st.error : tx ? (transmitting ? "transmitting" : "someone else is transmitting") : st.receiving ? "receiving" : "idle";
+  $("state").textContent = st.error ? st.error : tx ? (mine ? "transmitting" : "someone else is transmitting") : st.receiving ? "receiving" : "idle";
   $("level").value = st.rx_level || 0;
   $("ptt").className = transmitting ? "tx" : "";
-  $("ptt").disabled = !ctx || !st.tx_enabled || (st.power_control && !st.power) || (tx && !transmitting);
+  $("ptt").disabled = !ctx || !st.tx_enabled || (st.power_control && !st.power) || (tx && !mine);
   $("powerrow").style.display = st.power_control ? "" : "none";
   $("power").textContent = st.power ? "On - switch off" : "Off - switch on";
   $("info").textContent = (st.vin > 1 ? st.vin.toFixed(1) + " V" : "USB power") + (st.rssi ? " \u00b7 Wi-Fi " + st.rssi + " dBm" : "") + (st.fw ? " \u00b7 v" + st.fw : "");
@@ -91,7 +91,7 @@ async function startAudio() {
   render();
 }
 function startTx() { if (!micNode || wantPtt || $("ptt").disabled || !ws || ws.readyState !== 1) return; wantPtt = true; $("msg").textContent = ""; ws.send(JSON.stringify({ type: "ptt", on: true })); }
-function stopTx() { if (!wantPtt && !transmitting) return; wantPtt = false; transmitting = false; if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "ptt", on: false })); render(); }
+function stopTx() { if (!wantPtt && !transmitting) return; wantPtt = false; transmitting = false; tailUntil = Date.now() + 600; if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: "ptt", on: false })); render(); }
 $("start").onclick = startAudio;
 $("ptt").addEventListener("pointerdown", e => { e.preventDefault(); $("ptt").setPointerCapture(e.pointerId); startTx(); });
 for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) $("ptt").addEventListener(ev, stopTx);

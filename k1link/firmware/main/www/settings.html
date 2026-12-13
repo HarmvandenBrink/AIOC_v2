@@ -18,20 +18,21 @@ h1{margin:0;font-size:22px} h2{margin:14px 0 0;font-size:16px;color:#9aa4af} p{c
 <label for="power_control">Radio is powered through this device</label><select id="power_control" name="power_control"><option value="1">yes</option><option value="0">no</option></select>
 <label for="power_at_boot">Switch the radio on at start-up</label><select id="power_at_boot" name="power_at_boot"><option value="0">no</option><option value="1">yes</option></select>
 <h2>Network (changes restart the device)</h2>
-<label for="hostname">Host name</label><input id="hostname" name="hostname" maxlength="31" pattern="[A-Za-z0-9-]+">
+<label for="hostname">Host name</label><input id="hostname" name="hostname" maxlength="31" pattern="[A-Za-z0-9\-]+">
 <label for="ssid">Wi-Fi network name</label><input id="ssid" name="ssid" maxlength="32" autocapitalize="none">
 <label for="wifi_pass">Wi-Fi password (empty = keep)</label><input id="wifi_pass" name="wifi_pass" type="password" maxlength="64">
 <label for="password">New device password (empty = keep, at least 10 characters)</label><input id="password" name="password" type="password" maxlength="64" autocomplete="new-password">
 <button type="submit">Save</button>
 <p id="msg"></p>
 <h2>Firmware update</h2>
-<input id="fw" type="file" accept=".bin"><button type="button" id="up">Upload firmware</button>
+<label for="file">Installed version: <span id="ver">-</span></label>
+<input id="file" type="file" accept=".bin"><button type="button" id="up">Upload firmware</button>
 <p id="umsg"></p>
 </form>
 <script>
 const $ = id => document.getElementById(id);
-fetch("/api/settings").then(r => r.json()).then(s => { for (const k in s) if ($(k)) $(k).value = s[k]; });
+fetch("/api/settings").then(r => r.json()).then(s => { for (const k in s) if ($(k)) $(k).value = s[k]; $("ver").textContent = s.fw; });
 $("f").onsubmit = async e => { e.preventDefault(); const r = await fetch("/api/settings", { method: "POST", body: new URLSearchParams(new FormData($("f"))) }); $("msg").textContent = await r.text(); };
-$("up").onclick = async () => { const f = $("fw").files[0]; if (!f) return; $("umsg").textContent = "Uploading...";
+$("up").onclick = async () => { const f = $("file").files[0]; if (!f) return; $("umsg").textContent = "Uploading...";
   try { const r = await fetch("/api/update", { method: "POST", body: f }); $("umsg").textContent = await r.text(); } catch (e) { $("umsg").textContent = "Upload failed: " + e.message; } };
 </script></body></html>

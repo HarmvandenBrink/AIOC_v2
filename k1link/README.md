@@ -7,7 +7,7 @@ No Raspberry Pi and no PC: an ESP32-S3 on the board does everything over Wi-Fi.
 ![Board, top side](doc/img/board-assembly.png)
 
 > **Status: revision 1, not built yet.** The board passes the KiCad design-rule check and matches its schematic, the firmware
-> compiles, and the firmware's web part passes a functional test on a PC. Nothing has been tested on real hardware: not the
+> compiles, and the firmware's web part and pages pass functional tests on a PC. Nothing has been tested on real hardware: not the
 > audio levels, not the codec, not HTTPS on the chip, not the behaviour next to a 5 W transmitter. Treat the first boards as
 > prototypes. See [What has and has not been verified](#what-has-and-has-not-been-verified).
 
@@ -157,6 +157,7 @@ If the Wi-Fi details were wrong, the status light keeps blinking fast: hold BOOT
 | Supply, audio levels, currents | Calculated by hand, see the design calculations |
 | Firmware | Compiles without warnings with ESP-IDF 5.5.6 for the ESP32-S3 (binary about 1.0 MB) |
 | Firmware web part (sign-in, settings, WebSocket protocol, transmit safeguards) | 48 checks pass on a PC build with a simulated radio and codec (`firmware/host_test`) |
+| The pages in a real browser | 19 checks pass in headless Chrome against that PC build: sign-in, audio with a simulated microphone, talk button, settings |
 
 | Not checked | Why it matters |
 |---|---|
